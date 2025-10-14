@@ -1,5 +1,5 @@
 import React from "react";
-import { useNotas } from "../../contexts/NotasContext";
+import { useNotas } from "../../contexts/NotasContext.jsx";
 import CardNota from "../CardNota";
 import "./estilo.css";
 

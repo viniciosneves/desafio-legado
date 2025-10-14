@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { useNotas } from "../../contexts/NotasContext";
+import { useNotas } from "../../contexts/NotasContext.jsx";
 import "./estilo.css";
 
 function FormularioCadastro() {

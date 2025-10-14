@@ -2,7 +2,7 @@ import React from "react";
 import ListaDeNotas from "./components/ListaDeNotas";
 import FormularioCadastro from "./components/FormularioCadastro";
 import ListaDeCategorias from "./components/ListaDeCategorias";
-import { NotasProvider } from "./contexts/NotasContext";
+import { NotasProvider } from "./contexts/NotasContext.jsx";
 import "./assets/App.css";
 import "./assets/index.css";
 

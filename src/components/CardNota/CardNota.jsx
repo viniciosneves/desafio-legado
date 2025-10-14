@@ -1,6 +1,6 @@
 import React from "react";
 import "./estilo.css";
-import {ReactComponent as DeleteSVG} from "../../assets/img/delete.svg"
+import DeleteSVG from "../../assets/img/delete.svg?react"
 
 function CardNota(props) {
   function apagar(){
