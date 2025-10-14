@@ -1,78 +1,59 @@
-import React, { Component } from "react";
+import React, { useRef } from "react";
+import { useNotas } from "../../contexts/NotasContext";
 import "./estilo.css";
-class FormularioCadastro extends Component {
-  constructor(props) {
-    super(props);
-    this.titulo = "";
-    this.texto = "";
-    this.categoria = "Sem Categoria";
-    this.state = {categorias:[]}
 
-    this._novasCategorias = this._novasCategorias.bind(this);
-  }
+function FormularioCadastro() {
+  const { categorias, adicionarNota } = useNotas();
+  const tituloRef = useRef(null);
+  const textoRef = useRef(null);
+  const categoriaRef = useRef(null);
 
-  componentDidMount(){
-    this.props.categorias.inscrever( this._novasCategorias);
-    
-  }
-
-  componentWillUnmount(){
-    this.props.categorias.desinscrever( this._novasCategorias);
-  }
-  _novasCategorias(categorias){
-    this.setState({...this.state, categorias})
-  }
-  _handleMudancaCategoria(evento){
-    evento.stopPropagation();
-    this.categoria = evento.target.value;
-  }
-  _handleMudancaTitulo(evento) {
-    evento.stopPropagation();
-    this.titulo = evento.target.value;
-  }
-
-  _handleMudancaTexto(evento) {
-    evento.stopPropagation();
-    this.texto = evento.target.value;
-  }
-
-  _criarNota(evento) {
+  function criarNota(evento) {
     evento.preventDefault();
     evento.stopPropagation();
-    this.props.criarNota(this.titulo, this.texto, this.categoria);
+    
+    const titulo = tituloRef.current.value;
+    const texto = textoRef.current.value;
+    const categoria = categoriaRef.current.value;
+    
+    adicionarNota(titulo, texto, categoria);
+    
+    // Limpar os campos após criar a nota
+    tituloRef.current.value = "";
+    textoRef.current.value = "";
+    categoriaRef.current.value = "Sem Categoria";
   }
 
-  render() {
-    return (
-      <form className="form-cadastro" onSubmit={this._criarNota.bind(this)}>
-        <select
-          onChange={this._handleMudancaCategoria.bind(this)}
-          className="form-cadastro_input"
-        >
-          <option>Sem Categoria</option>
+  return (
+    <form className="form-cadastro" onSubmit={criarNota}>
+      <select
+        ref={categoriaRef}
+        className="form-cadastro_input"
+        defaultValue="Sem Categoria"
+      >
+        <option>Sem Categoria</option>
 
-          {this.state.categorias.map((categoria, index) => {
-            return <option key={index} >{categoria}</option>;
-          })}
-        </select>
-        <input
-          type="text"
-          placeholder="Título"
-          className="form-cadastro_input"
-          onChange={this._handleMudancaTitulo.bind(this)}
-        />
-        <textarea
-          rows={15}
-          placeholder="Escreva sua nota..."
-          className="form-cadastro_input"
-          onChange={this._handleMudancaTexto.bind(this)}
-        />
-        <button className="form-cadastro_input form-cadastro_submit">
-          Criar Nota
-        </button>
-      </form>
-    );
-  }
+        {categorias.map((categoria, index) => {
+          return <option key={index} >{categoria}</option>;
+        })}
+      </select>
+      <input
+        ref={tituloRef}
+        type="text"
+        placeholder="Título"
+        className="form-cadastro_input"
+      />
+      <textarea
+        ref={textoRef}
+        rows={15}
+        placeholder="Escreva sua nota..."
+        className="form-cadastro_input"
+      />
+      <button className="form-cadastro_input form-cadastro_submit">
+        Criar Nota
+      </button>
+    </form>
+  );
 }
 
 export default FormularioCadastro;

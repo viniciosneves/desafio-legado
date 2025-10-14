@@ -1,51 +1,41 @@
-import React, { Component } from "react";
+import React, { useRef } from "react";
+import { useNotas } from "../../contexts/NotasContext";
 import "./estilo.css";
-class ListaDeCategorias extends Component {
 
-  constructor(){
-    super();
-    this.state = {categorias:[]}
-    this._novasCategorias = this._novasCategorias.bind(this);
-  }
-  componentDidMount(){
-    this.props.categorias.inscrever(this._novasCategorias);
-  }
+function ListaDeCategorias() {
+  const { categorias, adicionarCategoria } = useNotas();
+  const inputRef = useRef(null);
 
-  componentWillUnmount(){
-    this.props.categorias.desinscrever(this._novasCategorias);
-  }
-  
-  _novasCategorias(categorias){
-   this.setState({...this.state,categorias})
-  }
-
-  _handleEventoInput(e) {
-    if (e.key == "Enter") {
-      let valorCategoria = e.target.value;
-      this.props.adicionarCategoria(valorCategoria);
+  function handleSubmit(e) {
+    e.preventDefault();
+    const valorCategoria = inputRef.current.value;
+    if (valorCategoria.trim()) {
+      adicionarCategoria(valorCategoria);
+      inputRef.current.value = "";
     }
   }
-  render() {
-    return (
-      <section className="lista-categorias">
-        <ul className="lista-categorias_lista">
-          {this.state.categorias.map((categoria, index) => {
-            return (
-              <li key={index} className="lista-categorias_item">
-                {categoria}
-              </li>
-            );
-          })}
-        </ul>
+  
+  return (
+    <section className="lista-categorias">
+      <ul className="lista-categorias_lista">
+        {categorias.map((categoria, index) => {
+          return (
+            <li key={index} className="lista-categorias_item">
+              {categoria}
+            </li>
+          );
+        })}
+      </ul>
+      <form onSubmit={handleSubmit}>
         <input
+          ref={inputRef}
           type="text"
           className="lista-categorias_input"
           placeholder="Adicionar Categoria"
-          onKeyUp={this._handleEventoInput.bind(this)}
         />
-      </section>
-    );
-  }
+      </form>
+    </section>
+  );
 }
 
 export default ListaDeCategorias;
