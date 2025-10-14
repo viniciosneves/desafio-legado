@@ -598,14 +598,11 @@ useEffect(() => {
 
 ### Documentação Oficial
 - [React 19 Documentation](https://react.dev/)
-- [Hooks API Reference](https://react.dev/reference/react)
 - [Vite Guide](https://vitejs.dev/guide/)
 - [Tailwind CSS Docs](https://tailwindcss.com/docs)
 
 ### Artigos Recomendados
 - [Descomplicando o trabalho com Node.JS](https://www.alura.com.br/artigos/descomplicando-o-trabalho-com-node)
-- [React Hooks: useState vs useRef](https://kentcdodds.com/blog/usestate-vs-useref)
-- [Context API: quando usar?](https://react.dev/learn/passing-data-deeply-with-context)
 
 ### Ferramentas Úteis
 - **React DevTools:** Extensão do navegador para debug
@@ -679,26 +676,6 @@ Compartilhe sua experiência no **Discord da Alura** ou no **fórum do curso**. 
 
 ---
 
-## Próximos Passos
-
-Depois de concluir o desafio, você pode:
-
-### Nível Intermediário
-- [ ] Adicionar testes (Jest + React Testing Library)
-- [ ] Implementar TypeScript
-- [ ] Adicionar persistência (LocalStorage ou backend)
-- [ ] Implementar drag-and-drop para reordenar notas
-- [ ] Adicionar busca e filtros
-
-### Nível Avançado
-- [ ] Implementar Service Worker (PWA)
-- [ ] Adicionar animações com Framer Motion
-- [ ] Criar temas claro/escuro
-- [ ] Implementar autenticação
-- [ ] Deploy na Vercel/Netlify
-
----
-
 ## Conclusão
 
 Este é um desafio real que simula o dia a dia de um desenvolvedor React. Não se preocupe se parecer difícil no começo - é assim mesmo! O importante é persistir, pesquisar e aprender com os erros.
@@ -709,7 +686,7 @@ Este é um desafio real que simula o dia a dia de um desenvolvedor React. Não s
 - Respeitando o que já foi construído
 - Simulando uma situação real de trabalho
 
-**Agora é com você!** 🚀
+**Agora é com você!**
 
 Boa sorte na migração e divirta-se aprendendo!
 
@@ -717,8 +694,8 @@ Boa sorte na migração e divirta-se aprendendo!
 
 <div align="center">
 
-**Feito com ❤️ para a comunidade Alura**
+**Feito com carinho para a comunidade Alura**
 
-[Compartilhe seu progresso](https://discord.gg/alura) • [Veja o gabarito](../../tree/migracao-react-19) • [Tire dúvidas no fórum](https://cursos.alura.com.br)
+[Compartilhe seu progresso](https://www.alura.com.br/artigos/como-participar-comunidade-alura-discord) • [Veja o gabarito](https://github.com/viniciosneves/desafio-legado/tree/migracao-react-19) • [Tire dúvidas no fórum](https://cursos.alura.com.br/forum/todos/1)
 
 </div>
